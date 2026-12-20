@@ -1,6 +1,6 @@
 # k-column-join
 
-K0729 · 连接运算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0729 · 连接运算 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 关系列连接内核，支持 INNER(1) 与 LEFT(2) 连接，正确处理重复键笛卡尔积与 NULL 键(<=0)永不相等语义。
 
@@ -11,7 +11,7 @@ K0729 · 连接运算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import column_join;`：
 
 ```sh
-k add kense-labs/k-column-join --version "^0.1.0"
+k add kense-labs/k-column-join --version "^0.1.1"
 k lock
 k audit
 ```
