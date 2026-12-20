@@ -1,0 +1,8 @@
+{
+  "scope": "关系列连接内核，支持 INNER(1) 与 LEFT(2) 连接，正确处理重复键笛卡尔积与 NULL 键(<=0)永不相等语义。",
+  "domain": "连接类型 0..3、左表键与右表重复/NULL 键组合共 48 组连接验证。",
+  "mutant": [
+    "            if lkeys[i] > 0 && lkeys[i] == rkeys[j] {",
+    "            if lkeys[i] == rkeys[j] {"
+  ]
+}
