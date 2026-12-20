@@ -1,7 +1,7 @@
 namespace column_join;
 
 import std;
-import .internal.core;
+import .internal.column_join_core;
 
 struct JoinStats {
     ok:             bool = false,
@@ -17,7 +17,7 @@ fn join_diagnostic(rc: i64) -> const u8[:] {
 
 // Keys <= 0 represent SQL NULL (NULL never equals NULL)
 fn join_tables(lkeys: const i64[:], ln: i64, rkeys: const i64[:], rn: i64, kind: i64) -> JoinStats {
-    if !core::valid_join_kind(kind) || ln < 0 || rn < 0 || ln > lkeys.len || rn > rkeys.len {
+    if !column_join_core::valid_join_kind(kind) || ln < 0 || rn < 0 || ln > lkeys.len || rn > rkeys.len {
         return JoinStats { ok: false, rc: 1, out_rows: 0, unmatched_left: 0 };
     }
     var out_r: i64 = 0;
