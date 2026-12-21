@@ -10,13 +10,13 @@ struct JoinStats {
     unmatched_left: i64  = 0,
 }
 
-fn join_diagnostic(rc: i64) -> const u8[:] {
+inline fn join_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "unsupported join type (use 1=INNER, 2=LEFT)";
 }
 
 // Keys <= 0 represent SQL NULL (NULL never equals NULL)
-fn join_tables(lkeys: const i64[:], ln: i64, rkeys: const i64[:], rn: i64, kind: i64) -> JoinStats {
+inline fn join_tables(lkeys: const i64[:], ln: i64, rkeys: const i64[:], rn: i64, kind: i64) -> JoinStats {
     if !column_join_core::valid_join_kind(kind) || ln < 0 || rn < 0 || ln > lkeys.len || rn > rkeys.len {
         return JoinStats { ok: false, rc: 1, out_rows: 0, unmatched_left: 0 };
     }
